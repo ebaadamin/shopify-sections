@@ -1,0 +1,58 @@
+{% assign cfg = section.settings %}
+<div class="sp-split" style="--sp-paper: {{ cfg.paper }}; --sp-ink: {{ cfg.ink }};">
+  <div class="sp-split__art{% if cfg.reverse %} sp-split__right{% endif %}">
+    {% if cfg.image != blank %}
+      {{ cfg.image | image_url: width: 2200 | image_tag: widths: '400, 640, 900, 1200, 1600, 2200', sizes: '(min-width: 750px) 50vw, 100vw' }}
+    {% else %}
+      <div aria-hidden="true">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+    {% endif %}
+  </div>
+  <div class="sp-split__copy">
+    {% if cfg.label != blank %}<span>{{ cfg.label | escape }}</span>{% endif %}
+    {% if cfg.heading != blank %}<h2>{{ cfg.heading | escape }}</h2>{% endif %}
+    {% if cfg.body != blank %}<p>{{ cfg.body | escape | newline_to_br }}</p>{% endif %}
+    {% if cfg.url != blank and cfg.cta != blank %}
+      <a href="{{ cfg.url | escape }}">{{ cfg.cta | escape }} <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .sp-split { display:grid; background:var(--sp-paper); color:var(--sp-ink); grid-template-columns:minmax(0,1fr); }
+  .sp-split__art { position:relative; min-height:clamp(240px,76vw,540px); overflow:hidden; }
+  .sp-split__art :is(img,svg) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .sp-split__copy { padding:clamp(28px,6vw,108px); align-self:center; overflow-wrap:anywhere; }
+  .sp-split__copy > span { font:600 12px/1.5 system-ui; text-transform:uppercase; letter-spacing:.16em; }
+  .sp-split__copy h2 { margin:18px 0; color:inherit; font:normal clamp(36px,5vw,88px)/1.04 Georgia,serif; letter-spacing:-.04em; text-wrap:balance; }
+  .sp-split__copy p { margin:0; max-width:42ch; font-size:17px; line-height:1.6; }
+  .sp-split__copy a { display:inline-block; margin-top:28px; padding:14px 24px; border-radius:40px; background:var(--sp-ink); color:var(--sp-paper); font:600 15px/1.4 system-ui; text-decoration:none; }
+  .sp-split__copy a:hover { text-decoration:underline; }
+  .sp-split__copy a:focus-visible { outline:3px solid var(--sp-ink); outline-offset:4px; }
+  @media (min-width:750px) {
+    .sp-split { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .sp-split__art { min-height:clamp(440px,44vw,760px); }
+    .sp-split__right { order:1; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .sp-split__art img { transition:transform .65s ease; }
+    .sp-split:hover .sp-split__art img { transform:scale(1.035); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Spectre split hero",
+  "settings": [
+    {"type":"image_picker","id":"image","label":"Feature image"},
+    {"type":"checkbox","id":"reverse","label":"Image on right on desktop","default":false},
+    {"type":"text","id":"label","label":"Eyebrow","default":"The linen edit"},
+    {"type":"text","id":"heading","label":"Heading","default":"Made for slow mornings"},
+    {"type":"textarea","id":"body","label":"Description","default":"Light layers and soft textures for days spent close to home."},
+    {"type":"text","id":"cta","label":"Button label","default":"Explore the collection"},
+    {"type":"url","id":"url","label":"Button link"},
+    {"type":"color","id":"paper","label":"Background","default":"#f5efe3"},
+    {"type":"color","id":"ink","label":"Text and button","default":"#183e32"}
+  ],
+  "presets": [{"name":"Spectre split hero"}]
+}
+{% endschema %}
