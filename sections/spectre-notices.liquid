@@ -1,0 +1,47 @@
+{% if section.blocks.size > 0 %}
+  <ul class="sp-notices" role="list" style="background: {{ section.settings.paper }}; color: {{ section.settings.ink }};">
+    {% for block in section.blocks %}
+      {% if block.settings.message != blank %}
+        <li {{ block.shopify_attributes }}>
+          {% if block.settings.url != blank %}
+            <a href="{{ block.settings.url | escape }}">{{ block.settings.message | escape }}</a>
+          {% else %}
+            {{ block.settings.message | escape }}
+          {% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% stylesheet %}
+  .sp-notices { display:flex; margin:0; padding:0 4%; list-style:none; align-items:center; justify-content:center; font:500 14px/1.45 system-ui; text-align:center; }
+  .sp-notices li { padding:12px 3vw; overflow-wrap:anywhere; }
+  .sp-notices li + li { border-inline-start:1px solid currentColor; }
+  .sp-notices a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .sp-notices a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  @media (max-width:749px) {
+    .sp-notices { flex-direction:column; }
+    .sp-notices li + li { border-inline-start:0; border-top:1px solid currentColor; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Spectre announcement bar",
+  "max_blocks": 3,
+  "settings": [
+    {"type":"color","id":"paper","label":"Background","default":"#183e32"},
+    {"type":"color","id":"ink","label":"Text","default":"#fff8ec"}
+  ],
+  "blocks": [{
+    "type":"notice",
+    "name":"Notice",
+    "settings":[
+      {"type":"text","id":"message","label":"Message","default":"Discover the new collection"},
+      {"type":"url","id":"url","label":"Optional link"}
+    ]
+  }],
+  "presets":[{"name":"Spectre announcement bar","blocks":[{"type":"notice"}]}]
+}
+{% endschema %}
