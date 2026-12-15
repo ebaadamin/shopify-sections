@@ -23,3 +23,8 @@ For the hero, choose a photo with useful alt text. The button appears only when 
 The launch pair passed Shopify Theme Check in a minimal theme and local Chromium layout checks at 320, 390, 749, 750 and 1440px using sample Liquid data and mock image tags. Check image cropping, keyboard focus and theme-specific styles in your own storefront.
 
 [MIT license](LICENSE)
+
+
+## [Spectre FAQ](sections/spectre-faq.liquid)
+
+Install as above and select **Spectre FAQ**. Set the heading and accent color, then add or reorder question blocks. Each answer supports rich text and links. Incomplete entries stay hidden. Native disclosures work without JavaScript and allow several answers to stay open together.
