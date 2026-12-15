@@ -1,0 +1,44 @@
+<div class="sp-faq" style="--accent:{{ section.settings.accent }}">
+  <h2>{{ section.settings.title | escape }}</h2>
+  <div>
+    {% for block in section.blocks %}
+      {% if block.settings.question != blank and block.settings.answer != blank %}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div>{{ block.settings.answer }}</div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .sp-faq { display:grid; gap:2rem; margin:auto; max-width:1120px; padding:clamp(24px,5vw,72px); overflow-wrap:anywhere; }
+  .sp-faq h2 { margin:0; font-size:clamp(28px,4vw,52px); line-height:1.1; }
+  .sp-faq details { border-bottom:1px solid currentColor; }
+  .sp-faq summary { cursor:pointer; padding:18px 0; font-weight:600; line-height:1.5; }
+  .sp-faq summary::marker { color:var(--accent); }
+  .sp-faq summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  .sp-faq details > div { border-inline-start:3px solid var(--accent); padding-inline-start:18px; margin-bottom:22px; line-height:1.6; }
+  @media (min-width:800px) {
+    .sp-faq { grid-template-columns:minmax(0,1fr) minmax(0,2fr); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre FAQ",
+  "settings":[
+    {"type":"text","id":"title","label":"Heading","default":"Common questions"},
+    {"type":"color","id":"accent","label":"Marker and answer border","default":"#167464"}
+  ],
+  "blocks":[{
+    "type":"item","name":"Question",
+    "settings":[
+      {"type":"text","id":"question","label":"Question","default":"How do I choose a size?"},
+      {"type":"richtext","id":"answer","label":"Answer","default":"<p>Compare your measurements with the size guide for each item.</p>"}
+    ]
+  }],
+  "presets":[{"name":"Spectre FAQ","blocks":[{"type":"item"}]}]
+}
+{% endschema %}
