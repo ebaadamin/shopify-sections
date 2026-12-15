@@ -28,3 +28,8 @@ The launch pair passed Shopify Theme Check in a minimal theme and local Chromium
 ## [Spectre FAQ](sections/spectre-faq.liquid)
 
 Install as above and select **Spectre FAQ**. Set the heading and accent color, then add or reorder question blocks. Each answer supports rich text and links. Incomplete entries stay hidden. Native disclosures work without JavaScript and allow several answers to stay open together.
+
+
+## [Spectre size guide](sections/spectre-size-guide.liquid)
+
+Follow the installation steps above and add **Spectre size guide** to a product template. Replace the sample measurements before publishing. Set the column labels and units, add one block per size and explain how to measure in the optional note. Empty size labels hide the row. Missing measurements display a dash.
