@@ -10,6 +10,7 @@ Each section fits in one Liquid file.
 | [Spectre announcement bar](sections/spectre-notices.liquid) | Displays up to three messages side by side on desktop and stacked on mobile. | Reorderable notices, optional links and colors |
 | [Spectre FAQ](sections/spectre-faq.liquid) | Lets shoppers expand multiple answers at once using a keyboard or pointer. | Heading, accent color, reorderable questions and rich text answers with links |
 | [Spectre size guide](sections/spectre-size-guide.liquid) | Compares two measurements across sizes in a responsive table. | Caption, column labels, units, size rows and measuring instructions |
+| [Spectre menu tiles](sections/spectre-menu-tiles.liquid) | Turns top-level menu links into a responsive grid and marks the current page. | Heading and Shopify menu |
 
 ## Install one section
 
@@ -24,9 +25,10 @@ Each section fits in one Liquid file.
 - **Announcement bar** — Add one block per message. Keep notices short and link only those with a destination. Choose contrasting text and background colors.
 - **FAQ** — Add or reorder question blocks. A question appears only when both the question and answer are filled in.
 - **Size guide** — Add the section to a product template. Replace the sample measurements, include units in the column labels and add one block per size. Blank size labels hide rows. Missing measurements display a dash.
+- **Menu tiles** — Choose a menu with top-level links. Clear the heading to use the menu title. An empty menu hides the section.
 
 ## Testing
 
-The split hero, announcement bar, FAQ and size guide passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
+The split hero, announcement bar, FAQ, size guide and menu tiles passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
 
 [MIT license](LICENSE)
