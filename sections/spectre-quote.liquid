@@ -1,0 +1,31 @@
+{% assign review = section.settings %}
+{% if review.quote != blank %}
+  <figure class="sp-quote" style="background:{{ review.paper }};color:{{ review.ink }}">
+    <blockquote>{{ review.quote | escape | newline_to_br }}</blockquote>
+    {% if review.source != blank %}
+      <figcaption>{{ review.source | escape }}</figcaption>
+    {% endif %}
+  </figure>
+{% elsif request.design_mode %}
+  <p>Add a customer quote to display this section.</p>
+{% endif %}
+
+{% stylesheet %}
+  .sp-quote { margin:0; padding:clamp(28px,7vw,96px); text-align:center; overflow-wrap:anywhere; }
+  .sp-quote blockquote { max-width:36ch; margin:auto; padding:0; border:0; color:inherit; font:italic clamp(24px,3.4vw,50px)/1.25 Georgia,serif; text-wrap:balance; }
+  .sp-quote figcaption { margin-top:24px; font:600 15px/1.5 system-ui; }
+  .sp-quote figcaption::before { content:""; display:block; width:40px; margin:0 auto 16px; border-top:2px solid; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre customer quote",
+  "settings":[
+    {"type":"textarea","id":"quote","label":"Customer quote"},
+    {"type":"text","id":"source","label":"Attribution"},
+    {"type":"color","id":"paper","label":"Background","default":"#fff1e5"},
+    {"type":"color","id":"ink","label":"Text","default":"#662817"}
+  ],
+  "presets":[{"name":"Spectre customer quote"}]
+}
+{% endschema %}
