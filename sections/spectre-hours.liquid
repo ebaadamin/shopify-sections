@@ -1,0 +1,49 @@
+<div class="sp-hours">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <dl>
+    {% for block in section.blocks %}
+      {% if block.settings.days != blank and block.settings.hours != blank %}
+        <div {{ block.shopify_attributes }}>
+          <dt>{{ block.settings.days | escape }}</dt>
+          <dd>{{ block.settings.hours | escape }}</dd>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </dl>
+  {% if section.settings.note != blank %}
+    <p>{{ section.settings.note | escape }}</p>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .sp-hours { max-width:760px; margin:auto; padding:clamp(20px,5vw,56px); overflow-wrap:anywhere; }
+  .sp-hours h2 { font-size:clamp(26px,4vw,44px); margin:0 0 24px; }
+  .sp-hours dl > div { display:grid; gap:6px; padding:16px 0; border-top:1px solid currentColor; }
+  .sp-hours dt { font-weight:700; }
+  .sp-hours dd { margin:0; font-variant-numeric:tabular-nums; }
+  @media (min-width:600px) {
+    .sp-hours dl > div { grid-template-columns:1fr 1fr; }
+    .sp-hours dd { text-align:end; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre store hours",
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Store hours"},
+    {"type":"text","id":"note","label":"Time zone or holiday note"}
+  ],
+  "blocks":[{
+    "type":"slot","name":"Opening times",
+    "settings":[
+      {"type":"text","id":"days","label":"Days"},
+      {"type":"text","id":"hours","label":"Hours or closure message"}
+    ]
+  }],
+  "presets":[{"name":"Spectre store hours","blocks":[
+    {"type":"slot","settings":{"days":"Monday to Friday","hours":"9 am – 5 pm"}},
+    {"type":"slot","settings":{"days":"Saturday and Sunday","hours":"Closed"}}
+  ]}]
+}
+{% endschema %}
