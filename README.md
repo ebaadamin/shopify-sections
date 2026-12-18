@@ -12,6 +12,7 @@ Each section fits in one Liquid file.
 | [Spectre size guide](sections/spectre-size-guide.liquid) | Compares two measurements across sizes in a responsive table. | Caption, column labels, units, size rows and measuring instructions |
 | [Spectre menu tiles](sections/spectre-menu-tiles.liquid) | Turns top-level menu links into a responsive grid and marks the current page. | Heading and Shopify menu |
 | [Spectre customer quote](sections/spectre-quote.liquid) | Highlights one customer quote and preserves line breaks. | Quote, optional attribution, background and text colors |
+| [Spectre store hours](sections/spectre-hours.liquid) | Shows opening times and closures by day, stacking each pair on small screens. | Heading, reorderable day groups, hours and optional note |
 
 ## Install one section
 
@@ -28,9 +29,10 @@ Each section fits in one Liquid file.
 - **Size guide** — Add the section to a product template. Replace the sample measurements, include units in the column labels and add one block per size. Blank size labels hide rows. Missing measurements display a dash.
 - **Menu tiles** — Choose a menu with top-level links. Clear the heading to use the menu title. An empty menu hides the section.
 - **Customer quote** — Enter a quote you have permission to publish. Add an attribution if desired and choose contrasting colors. A blank quote shows a prompt only in the theme editor.
+- **Store hours** — Replace the sample schedule with your opening times. Group days with the same hours, enter Closed for days off and add a holiday or time zone note if needed. Incomplete rows stay hidden.
 
 ## Testing
 
-The split hero, announcement bar, FAQ, size guide, menu tiles and customer quote passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
+The split hero, announcement bar, FAQ, size guide, menu tiles, customer quote and store hours passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
 
 [MIT license](LICENSE)
