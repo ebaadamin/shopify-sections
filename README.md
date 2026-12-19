@@ -13,6 +13,7 @@ Each section fits in one Liquid file.
 | [Spectre menu tiles](sections/spectre-menu-tiles.liquid) | Turns top-level menu links into a responsive grid and marks the current page. | Heading and Shopify menu |
 | [Spectre customer quote](sections/spectre-quote.liquid) | Highlights one customer quote and preserves line breaks. | Quote, optional attribution, background and text colors |
 | [Spectre store hours](sections/spectre-hours.liquid) | Shows opening times and closures by day, stacking each pair on small screens. | Heading, reorderable day groups, hours and optional note |
+| [Spectre store search](sections/spectre-search.liquid) | Sends queries to Shopify search and retains the current search terms. | Search label, button text and products-only filter |
 
 ## Install one section
 
@@ -30,9 +31,10 @@ Each section fits in one Liquid file.
 - **Menu tiles** — Choose a menu with top-level links. Clear the heading to use the menu title. An empty menu hides the section.
 - **Customer quote** — Enter a quote you have permission to publish. Add an attribution if desired and choose contrasting colors. A blank quote shows a prompt only in the theme editor.
 - **Store hours** — Replace the sample schedule with your opening times. Group days with the same hours, enter Closed for days off and add a holiday or time zone note if needed. Incomplete rows stay hidden.
+- **Store search** — Set the label and button text. Enable **Search products only** to exclude pages and articles. Preview a query in your store to check results.
 
 ## Testing
 
-The split hero, announcement bar, FAQ, size guide, menu tiles, customer quote and store hours passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
+The split hero, announcement bar, FAQ, size guide, menu tiles, customer quote, store hours and store search passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
 
 [MIT license](LICENSE)
