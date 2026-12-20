@@ -1,0 +1,44 @@
+<div class="sp-care">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <ol>
+    {% for block in section.blocks %}
+      {% if block.settings.title != blank %}
+        <li {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.title | escape }}</strong>
+          {% if block.settings.detail != blank %}
+            <p>{{ block.settings.detail | escape | newline_to_br }}</p>
+          {% endif %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</div>
+
+{% stylesheet %}
+  .sp-care { padding:clamp(18px,5vw,64px); max-width:1200px; margin:auto; overflow-wrap:anywhere; }
+  .sp-care h2 { margin:0 0 24px; font-size:clamp(26px,4vw,44px); }
+  .sp-care ol { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px; margin:0; padding:0; list-style:decimal-leading-zero inside; }
+  .sp-care li { padding:24px; background:#f2f5eb; color:#233d31; border-top:3px solid; }
+  .sp-care li::marker { font:bold 16px system-ui; }
+  .sp-care strong { font-size:20px; }
+  .sp-care p { margin:12px 0 0; font-size:16px; line-height:1.55; color:inherit; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre care steps",
+  "settings":[{"type":"text","id":"heading","label":"Heading","default":"Product care"}],
+  "blocks":[{
+    "type":"step","name":"Care step",
+    "settings":[
+      {"type":"text","id":"title","label":"Step title"},
+      {"type":"textarea","id":"detail","label":"Instructions"}
+    ]
+  }],
+  "presets":[{"name":"Spectre care steps","blocks":[
+    {"type":"step","settings":{"title":"Check the label","detail":"Read the care symbols before washing."}},
+    {"type":"step","settings":{"title":"Wash","detail":"Follow the temperature and cycle on the label."}},
+    {"type":"step","settings":{"title":"Dry","detail":"Check the drying instructions before using heat."}}
+  ]}]
+}
+{% endschema %}
