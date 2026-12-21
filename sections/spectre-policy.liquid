@@ -1,0 +1,36 @@
+{% if section.settings.body != blank %}
+  <aside class="sp-policy" aria-labelledby="policy-{{ section.id }}">
+    <h2 id="policy-{{ section.id }}">{{ section.settings.heading | default: 'Delivery and returns' | escape }}</h2>
+    <div class="sp-policy__body">{{ section.settings.body }}</div>
+    {% if section.settings.url != blank and section.settings.label != blank %}
+      <a href="{{ section.settings.url | escape }}">{{ section.settings.label | escape }}</a>
+    {% endif %}
+  </aside>
+{% endif %}
+
+{% stylesheet %}
+  .sp-policy { display:grid; gap:16px; align-items:start; padding:clamp(20px,5vw,56px); background:#eaf1fa; color:#1b3256; overflow-wrap:anywhere; }
+  .sp-policy h2 { margin:0; color:inherit; font-size:clamp(22px,3vw,36px); }
+  .sp-policy__body { line-height:1.6; }
+  .sp-policy__body > :first-child { margin-top:0; }
+  .sp-policy__body > :last-child { margin-bottom:0; }
+  .sp-policy a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+  .sp-policy a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  @media (min-width:720px) {
+    .sp-policy { grid-template-columns:minmax(0,1fr) minmax(0,2fr); }
+    .sp-policy > a { grid-column:2; justify-self:start; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre policy summary",
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Delivery and returns"},
+    {"type":"richtext","id":"body","label":"Policy summary"},
+    {"type":"text","id":"label","label":"Policy link label","default":"Read the full policy"},
+    {"type":"url","id":"url","label":"Policy page"}
+  ],
+  "presets":[{"name":"Spectre policy summary"}]
+}
+{% endschema %}
