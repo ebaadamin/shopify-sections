@@ -17,6 +17,7 @@ Each section fits in one Liquid file.
 | [Spectre care steps](sections/spectre-care.liquid) | Displays numbered product care instructions in a responsive grid. | Heading, reorderable step titles and optional instructions |
 | [Spectre policy summary](sections/spectre-policy.liquid) | Shows a short shipping or returns summary with an optional policy link. | Heading, rich text, link label and destination |
 | [Spectre specifications](sections/spectre-specifications.liquid) | Displays product details as label and value pairs that stack on mobile. | Heading, reorderable labels and multiline values |
+| [Spectre support banner](sections/spectre-support.liquid) | Gives shoppers a visible email address and a link to their email app. | Heading, support details and public email address |
 
 ## Install one section
 
@@ -38,9 +39,10 @@ Each section fits in one Liquid file.
 - **Care steps** — Replace the sample laundry instructions with guidance for your product. Add one block per step and drag blocks to change their order. Steps without titles stay hidden.
 - **Policy summary** — Add a short summary that matches your current policy. Set both the link label and destination to show a link to the full policy. The section appears once you add summary text.
 - **Specifications** — Add one block per product detail. Fill both fields to display a row. Use a new line for each part of a longer value. The section is hidden on the storefront when all rows are incomplete.
+- **Support banner** — Enter a public support email address and optionally add response hours or support details. A blank address shows a prompt in the theme editor only.
 
 ## Testing
 
-The split hero, announcement bar, FAQ, size guide, menu tiles, customer quote, store hours, store search, care steps, policy summary and specifications passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
+The split hero, announcement bar, FAQ, size guide, menu tiles, customer quote, store hours, store search, care steps, policy summary, specifications and support banner passed Shopify Theme Check and local Chromium layout checks with sample data. The hero tests used mock images. Preview image cropping, keyboard focus and theme-specific styles in your storefront.
 
 [MIT license](LICENSE)
