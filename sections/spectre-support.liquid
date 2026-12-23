@@ -1,0 +1,50 @@
+{% assign banner = section.settings %}
+{% if banner.email != blank %}
+  <div class="sp-contact">
+    <div>
+      {% if banner.heading != blank %}
+        <h2>{{ banner.heading | escape }}</h2>
+      {% endif %}
+      {% if banner.detail != blank %}
+        <p>{{ banner.detail | escape | newline_to_br }}</p>
+      {% endif %}
+    </div>
+    <a href="mailto:{{ banner.email | strip | url_encode | replace: '%40', '@' }}">{{ banner.email | strip | escape }}</a>
+  </div>
+{% elsif request.design_mode %}
+  <p>Add a public support email address to display this section.</p>
+{% endif %}
+
+{% stylesheet %}
+  .sp-contact {
+    display:grid;
+    gap:20px;
+    align-items:center;
+    max-width:1120px;
+    margin-inline:auto;
+    padding:clamp(22px,5vw,58px);
+    background:#f7f1fc;
+    color:#3e2454;
+    overflow-wrap:anywhere;
+  }
+  .sp-contact h2 { margin:0; color:inherit; font-size:clamp(24px,4vw,42px); }
+  .sp-contact p { margin:12px 0 0; color:inherit; line-height:1.5; }
+  .sp-contact a { justify-self:start; color:inherit; font-weight:700; padding-block:12px; text-decoration:underline; text-underline-offset:4px; }
+  .sp-contact a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  @media (min-width:720px) {
+    .sp-contact { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+    .sp-contact a { justify-self:end; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre support banner",
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Need a hand?"},
+    {"type":"textarea","id":"detail","label":"Support details"},
+    {"type":"text","id":"email","label":"Public support email","info":"Enter one email address, without mailto:"}
+  ],
+  "presets":[{"name":"Spectre support banner"}]
+}
+{% endschema %}
