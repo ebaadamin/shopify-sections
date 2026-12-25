@@ -1,0 +1,56 @@
+{% assign content = section.settings %}
+{% if content.url != blank and content.label != blank %}
+  <div class="sp-action">
+    <div>
+      {% if content.heading != blank %}
+        <h2>{{ content.heading | escape }}</h2>
+      {% endif %}
+      {% if content.copy != blank %}
+        <p>{{ content.copy | escape | newline_to_br }}</p>
+      {% endif %}
+    </div>
+    <a href="{{ content.url | escape }}">{{ content.label | escape }}</a>
+  </div>
+{% elsif request.design_mode %}
+  <p>Set a button label and destination to display the promotion.</p>
+{% endif %}
+
+{% stylesheet %}
+  .sp-action {
+    display:grid;
+    gap:20px;
+    align-items:center;
+    padding:clamp(24px,6vw,64px);
+    background:#202e24;
+    color:#faf7ed;
+    overflow-wrap:anywhere;
+  }
+  .sp-action h2 { margin:0; color:inherit; font-size:clamp(24px,4vw,46px); }
+  .sp-action p { margin:8px 0 0; color:inherit; line-height:1.5; }
+  .sp-action a {
+    justify-self:start;
+    padding:12px 22px;
+    border-radius:5px;
+    background:#f4d992;
+    color:#202e24;
+    font-weight:700;
+  }
+  .sp-action a:focus-visible { outline:3px solid #faf7ed; outline-offset:4px; }
+  @media (min-width:720px) {
+    .sp-action { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+    .sp-action a { justify-self:end; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre promotion strip",
+  "settings":[
+    {"type":"text","id":"heading","label":"Heading","default":"Explore the latest collection"},
+    {"type":"textarea","id":"copy","label":"Supporting text"},
+    {"type":"text","id":"label","label":"Link label","default":"Shop the collection"},
+    {"type":"url","id":"url","label":"Link destination"}
+  ],
+  "presets":[{"name":"Spectre promotion strip"}]
+}
+{% endschema %}
