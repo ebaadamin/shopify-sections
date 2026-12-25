@@ -18,6 +18,7 @@ Each section fits in one Liquid file.
 | [Spectre policy summary](sections/spectre-policy.liquid) | Shows a short shipping or returns summary with an optional policy link. | Heading, rich text, link label and destination |
 | [Spectre specifications](sections/spectre-specifications.liquid) | Displays product details as label and value pairs that stack on mobile. | Heading, reorderable labels and multiline values |
 | [Spectre support banner](sections/spectre-support.liquid) | Gives shoppers a visible email address and a link to their email app. | Heading, support details and public email address |
+| [Spectre promotion strip](sections/spectre-promotion.liquid) | Highlights a collection or campaign with a single link. | Heading, supporting text, link label and destination |
 
 ## Install one section
 
@@ -40,6 +41,7 @@ Each section fits in one Liquid file.
 - **Policy summary** — Add a short summary that matches your current policy. Set both the link label and destination to show a link to the full policy. The section appears once you add summary text.
 - **Specifications** — Add one block per product detail. Fill both fields to display a row. Use a new line for each part of a longer value. The section is hidden on the storefront when all rows are incomplete.
 - **Support banner** — Enter a public support email address and optionally add response hours or support details. A blank address shows a prompt in the theme editor only.
+- **Promotion strip** — Set both a descriptive link label and a destination. Add supporting text if needed. An incomplete link hides the strip on the storefront.
 
 ## Testing
 
