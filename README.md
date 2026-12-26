@@ -19,6 +19,7 @@ Each section fits in one Liquid file.
 | [Spectre specifications](sections/spectre-specifications.liquid) | Displays product details as label and value pairs that stack on mobile. | Heading, reorderable labels and multiline values |
 | [Spectre support banner](sections/spectre-support.liquid) | Gives shoppers a visible email address and a link to their email app. | Heading, support details and public email address |
 | [Spectre promotion strip](sections/spectre-promotion.liquid) | Highlights a collection or campaign with a single link. | Heading, supporting text, link label and destination |
+| [Spectre journal feature](sections/spectre-journal.liquid) | Highlights a blog post with its publication date and linked title. | Blog post and optional excerpt |
 
 ## Install one section
 
@@ -42,6 +43,7 @@ Each section fits in one Liquid file.
 - **Specifications** — Add one block per product detail. Fill both fields to display a row. Use a new line for each part of a longer value. The section is hidden on the storefront when all rows are incomplete.
 - **Support banner** — Enter a public support email address and optionally add response hours or support details. A blank address shows a prompt in the theme editor only.
 - **Promotion strip** — Set both a descriptive link label and a destination. Add supporting text if needed. An incomplete link hides the strip on the storefront.
+- **Journal feature** — Select a published blog post. Enable the excerpt to show up to 36 words from its summary or opening text. The section stays hidden until a post is selected.
 
 ## Testing
 
