@@ -10,24 +10,28 @@ Use the theme editor to set each section’s colors, typography, alignment, widt
 
 Sections with buttons offer solid, outline and text link styles. Image sections include crop and position controls. Choose contrasting foreground and background colors and check the result in your theme preview.
 
-| Section | What it does | Theme editor controls |
-| --- | --- | --- |
-| [Spectre split hero](sections/spectre-split.liquid) | Pairs a feature image with editorial copy. Stacks image first below 750px and respects reduced motion. | Image, desktop position, mobile and desktop heights, zoom, eyebrow, heading, description and button |
-| [Spectre announcement bar](sections/spectre-notices.liquid) | Displays up to three messages side by side on desktop and stacked on mobile. | Notices, optional links, spacing and separators |
-| [Spectre FAQ](sections/spectre-faq.liquid) | Lets shoppers expand multiple answers at once using a keyboard or pointer. | Heading, question spacing, rich text, initial open state and single or multiple answers |
-| [Spectre size guide](sections/spectre-size-guide.liquid) | Compares two measurements across sizes in a responsive table. | Caption, columns, size rows, missing value label, stripes and measuring instructions |
-| [Spectre menu tiles](sections/spectre-menu-tiles.liquid) | Turns top-level menu links into a responsive grid and marks the current page. | Heading, menu, columns, spacing and arrows |
-| [Spectre customer quote](sections/spectre-quote.liquid) | Highlights one customer quote and preserves line breaks. | Quote, attribution, type size, italic style and attribution line |
-| [Spectre store hours](sections/spectre-hours.liquid) | Shows opening times and closures by day, stacking each pair on small screens. | Heading, day groups, hours, row spacing, stacking and note |
-| [Spectre store search](sections/spectre-search.liquid) | Sends queries to Shopify search and retains the current search terms. | Search label, hint, button text, width and products-only filter |
-| [Spectre care steps](sections/spectre-care.liquid) | Displays numbered product care instructions in a responsive grid. | Heading, step titles, instructions, columns and spacing |
-| [Spectre policy summary](sections/spectre-policy.liquid) | Shows a short shipping or returns summary with an optional policy link. | Heading, rich text, link label, destination and stacking |
-| [Spectre specifications](sections/spectre-specifications.liquid) | Displays product details as label and value pairs that stack on mobile. | Heading, labels, multiline values, spacing and stripes |
-| [Spectre support banner](sections/spectre-support.liquid) | Gives shoppers a visible email address and a link to their email app. | Heading, support details, email address and stacking |
-| [Spectre promotion strip](sections/spectre-promotion.liquid) | Highlights a collection or campaign with a single link. | Heading, supporting text, link label, destination and stacking |
-| [Spectre journal feature](sections/spectre-journal.liquid) | Highlights a blog post with its publication date and linked title. | Post, image, date, excerpt and word limit |
-| [Spectre product pick](sections/spectre-product-pick.liquid) | Features a product with its image, linked title, starting price and availability. | Product, intro, image position, price and availability controls |
-| [Spectre product pairings](sections/spectre-pairings.liquid) | Shows up to four complementary products with linked titles, prices and availability. | Heading, products, mobile and desktop columns, spacing, price and stock controls |
+## Section previews
+
+Select a preview to see it full size, or select the section name to open the Liquid file. These desktop examples use sample content and generated photography from a fictional linen shop.
+
+| Preview | Section | What it does | Theme editor controls |
+| --- | --- | --- | --- |
+| [<img src="previews/spectre-split.jpg" alt="Spectre split hero desktop preview" width="240">](previews/spectre-split.jpg) | [Spectre split hero](sections/spectre-split.liquid) | Pairs a feature image with editorial copy. Stacks image first below 750px and respects reduced motion. | Image, desktop position, mobile and desktop heights, zoom, eyebrow, heading, description and button |
+| [<img src="previews/spectre-notices.jpg" alt="Spectre announcement bar desktop preview" width="240">](previews/spectre-notices.jpg) | [Spectre announcement bar](sections/spectre-notices.liquid) | Displays up to three messages side by side on desktop and stacked on mobile. | Notices, optional links, spacing and separators |
+| [<img src="previews/spectre-faq.jpg" alt="Spectre FAQ desktop preview" width="240">](previews/spectre-faq.jpg) | [Spectre FAQ](sections/spectre-faq.liquid) | Lets shoppers expand multiple answers at once using a keyboard or pointer. | Heading, question spacing, rich text, initial open state and single or multiple answers |
+| [<img src="previews/spectre-size-guide.jpg" alt="Spectre size guide desktop preview" width="240">](previews/spectre-size-guide.jpg) | [Spectre size guide](sections/spectre-size-guide.liquid) | Compares two measurements across sizes in a responsive table. | Caption, columns, size rows, missing value label, stripes and measuring instructions |
+| [<img src="previews/spectre-menu-tiles.jpg" alt="Spectre menu tiles desktop preview" width="240">](previews/spectre-menu-tiles.jpg) | [Spectre menu tiles](sections/spectre-menu-tiles.liquid) | Turns top-level menu links into a responsive grid and marks the current page. | Heading, menu, columns, spacing and arrows |
+| [<img src="previews/spectre-quote.jpg" alt="Spectre customer quote desktop preview" width="240">](previews/spectre-quote.jpg) | [Spectre customer quote](sections/spectre-quote.liquid) | Highlights one customer quote and preserves line breaks. | Quote, attribution, type size, italic style and attribution line |
+| [<img src="previews/spectre-hours.jpg" alt="Spectre store hours desktop preview" width="240">](previews/spectre-hours.jpg) | [Spectre store hours](sections/spectre-hours.liquid) | Shows opening times and closures by day, stacking each pair on small screens. | Heading, day groups, hours, row spacing, stacking and note |
+| [<img src="previews/spectre-search.jpg" alt="Spectre store search desktop preview" width="240">](previews/spectre-search.jpg) | [Spectre store search](sections/spectre-search.liquid) | Sends queries to Shopify search and retains the current search terms. | Search label, hint, button text, width and products-only filter |
+| [<img src="previews/spectre-care.jpg" alt="Spectre care steps desktop preview" width="240">](previews/spectre-care.jpg) | [Spectre care steps](sections/spectre-care.liquid) | Displays numbered product care instructions in a responsive grid. | Heading, step titles, instructions, columns and spacing |
+| [<img src="previews/spectre-policy.jpg" alt="Spectre policy summary desktop preview" width="240">](previews/spectre-policy.jpg) | [Spectre policy summary](sections/spectre-policy.liquid) | Shows a short shipping or returns summary with an optional policy link. | Heading, rich text, link label, destination and stacking |
+| [<img src="previews/spectre-specifications.jpg" alt="Spectre specifications desktop preview" width="240">](previews/spectre-specifications.jpg) | [Spectre specifications](sections/spectre-specifications.liquid) | Displays product details as label and value pairs that stack on mobile. | Heading, labels, multiline values, spacing and stripes |
+| [<img src="previews/spectre-support.jpg" alt="Spectre support banner desktop preview" width="240">](previews/spectre-support.jpg) | [Spectre support banner](sections/spectre-support.liquid) | Gives shoppers a visible email address and a link to their email app. | Heading, support details, email address and stacking |
+| [<img src="previews/spectre-promotion.jpg" alt="Spectre promotion strip desktop preview" width="240">](previews/spectre-promotion.jpg) | [Spectre promotion strip](sections/spectre-promotion.liquid) | Highlights a collection or campaign with a single link. | Heading, supporting text, link label, destination and stacking |
+| [<img src="previews/spectre-journal.jpg" alt="Spectre journal feature desktop preview" width="240">](previews/spectre-journal.jpg) | [Spectre journal feature](sections/spectre-journal.liquid) | Highlights a blog post with its publication date and linked title. | Post, image, date, excerpt and word limit |
+| [<img src="previews/spectre-product-pick.jpg" alt="Spectre product pick desktop preview" width="240">](previews/spectre-product-pick.jpg) | [Spectre product pick](sections/spectre-product-pick.liquid) | Features a product with its image, linked title, starting price and availability. | Product, intro, image position, price and availability controls |
+| [<img src="previews/spectre-pairings.jpg" alt="Spectre product pairings desktop preview" width="240">](previews/spectre-pairings.jpg) | [Spectre product pairings](sections/spectre-pairings.liquid) | Shows up to four complementary products with linked titles, prices and availability. | Heading, products, mobile and desktop columns, spacing, price and stock controls |
 
 ## Install one section
 
