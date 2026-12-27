@@ -16,7 +16,7 @@
       --body: {{ section.settings.body_size }}px;
       --gap: {{ section.settings.gap }}px;
       --columns: {{ section.settings.columns }};
-      --mobile-columns: {{ section.settings.mobile_columns }};
+      --mobile-columns: {{ section.settings.mobile_columns | default: 1 }};
       --fit: {{ section.settings.fit }};
       --position: {{ section.settings.position }};
       --ratio: {{ section.settings.ratio }};
@@ -165,14 +165,14 @@
       "unit": "px"
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "mobile_columns",
       "label": "Mobile columns",
-      "min": 1,
-      "max": 2,
-      "step": 1,
-      "default": 1,
-      "unit": "px"
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "1"
     },
     {
       "type": "range",
