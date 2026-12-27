@@ -21,6 +21,7 @@ Each section fits in one Liquid file.
 | [Spectre promotion strip](sections/spectre-promotion.liquid) | Highlights a collection or campaign with a single link. | Heading, supporting text, link label and destination |
 | [Spectre journal feature](sections/spectre-journal.liquid) | Highlights a blog post with its publication date and linked title. | Blog post and optional excerpt |
 | [Spectre product pick](sections/spectre-product-pick.liquid) | Features a product with its image, linked title, starting price and availability. | Product, intro and price and availability labels |
+| [Spectre product pairings](sections/spectre-pairings.liquid) | Shows up to four complementary products with linked titles, prices and availability. | Heading, product selection and price and stock labels |
 
 ## Install one section
 
@@ -46,6 +47,7 @@ Each section fits in one Liquid file.
 - **Promotion strip** — Set both a descriptive link label and a destination. Add supporting text if needed. An incomplete link hides the strip on the storefront.
 - **Journal feature** — Select a published blog post. Enable the excerpt to show up to 36 words from its summary or opening text. The section stays hidden until a post is selected.
 - **Product pick** — Choose a product and adjust the labels for your storefront language. The section uses the lowest variant price and shows the starting price label when prices vary. A product without an image displays text alone.
+- **Product pairings** — Choose up to four products that go together. Place the section below Product Pick or on a product template. The selection is manual and applies to every page using that template.
 
 ## Testing
 
