@@ -1,0 +1,57 @@
+{% assign item = section.settings.product %}
+{% if item != blank %}
+  <div class="sp-pick">
+    {% if item.featured_image %}
+      {{ item.featured_image | image_url: width: 1200 | image_tag: widths: '360, 540, 800, 1200', sizes: '(min-width: 720px) 40vw, 100vw', loading: 'lazy' }}
+    {% endif %}
+    <div>
+      {% if section.settings.heading != blank %}
+        <p>{{ section.settings.heading | escape }}</p>
+      {% endif %}
+      <h2><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h2>
+      <p>
+        {% if item.price_varies %}{{ section.settings.from_label | escape }}{% endif %}
+        {{ item.price_min | money_with_currency }}
+      </p>
+      {% unless item.available %}
+        <p>{{ section.settings.sold_out | escape }}</p>
+      {% endunless %}
+    </div>
+  </div>
+{% elsif request.design_mode %}
+  <p>Select a product to feature here.</p>
+{% endif %}
+
+{% stylesheet %}
+  .sp-pick {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:clamp(20px,4vw,56px);
+    max-width:1080px;
+    margin-inline:auto;
+    padding:clamp(20px,5vw,56px);
+    background:#f6f2ec;
+    color:#292522;
+    overflow-wrap:anywhere;
+  }
+  .sp-pick img { flex:1 1 320px; width:100%; min-width:0; height:auto; }
+  .sp-pick > div { flex:1 1 280px; min-width:0; }
+  .sp-pick p { margin:0; color:inherit; font-size:17px; line-height:1.5; }
+  .sp-pick h2 { margin:12px 0; font-size:clamp(26px,4vw,48px); line-height:1.15; }
+  .sp-pick a { color:#292522; text-underline-offset:5px; }
+  .sp-pick a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name":"Spectre product pick",
+  "settings":[
+    {"type":"product","id":"product","label":"Product"},
+    {"type":"text","id":"heading","label":"Intro","default":"Our pick"},
+    {"type":"text","id":"from_label","label":"Starting price label","default":"From"},
+    {"type":"text","id":"sold_out","label":"Sold out label","default":"Sold out"}
+  ],
+  "presets":[{"name":"Spectre product pick"}]
+}
+{% endschema %}
