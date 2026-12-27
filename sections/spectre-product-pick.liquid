@@ -1,6 +1,25 @@
 {% assign item = section.settings.product %}
 {% if item != blank %}
-  <div class="sp-pick">
+  <div class="sp-pick{% if section.settings.reverse %} is-reversed{% endif %}{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --surface: {{ section.settings.surface }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --fit: {{ section.settings.fit }};
+      --position: {{ section.settings.position }};
+      --ratio: {{ section.settings.ratio }};
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+    ">
     {% if item.featured_image %}
       {{ item.featured_image | image_url: width: 1200 | image_tag: widths: '360, 540, 800, 1200', sizes: '(min-width: 720px) 40vw, 100vw', loading: 'lazy' }}
     {% endif %}
@@ -9,13 +28,15 @@
         <p>{{ section.settings.heading | escape }}</p>
       {% endif %}
       <h2><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h2>
-      <p>
-        {% if item.price_varies %}{{ section.settings.from_label | escape }}{% endif %}
-        {{ item.price_min | money_with_currency }}
-      </p>
-      {% unless item.available %}
+      {% if section.settings.show_price %}
+        <p>
+          {% if item.price_varies %}{{ section.settings.from_label | escape }}{% endif %}
+          {{ item.price_min | money_with_currency }}
+        </p>
+      {% endif %}
+      {% if section.settings.show_stock and item.available == false %}
         <p>{{ section.settings.sold_out | escape }}</p>
-      {% endunless %}
+      {% endif %}
     </div>
   </div>
 {% elsif request.design_mode %}
@@ -24,34 +45,354 @@
 
 {% stylesheet %}
   .sp-pick {
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:clamp(20px,4vw,56px);
-    max-width:1080px;
-    margin-inline:auto;
-    padding:clamp(20px,5vw,56px);
-    background:#f6f2ec;
-    color:#292522;
-    overflow-wrap:anywhere;
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
-  .sp-pick img { flex:1 1 320px; width:100%; min-width:0; height:auto; }
-  .sp-pick > div { flex:1 1 280px; min-width:0; }
-  .sp-pick p { margin:0; color:inherit; font-size:17px; line-height:1.5; }
-  .sp-pick h2 { margin:12px 0; font-size:clamp(26px,4vw,48px); line-height:1.15; }
-  .sp-pick a { color:#292522; text-underline-offset:5px; }
-  .sp-pick a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+  .sp-pick.is-full { max-width: none; }
+  .sp-pick *, .sp-pick *::before, .sp-pick *::after { box-sizing: border-box; }
+  .sp-pick p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-pick { padding: var(--pad) var(--gutter); }
+  }
+  .sp-pick h2 {
+    margin: 0 0 24px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-pick a { color: var(--accent); text-underline-offset: 4px; }
+  .sp-pick :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .sp-pick img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: var(--fit);
+    object-position: var(--position);
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .sp-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 32px; }
+  .sp-pick img { flex: 1 1 320px; min-width: 0; }
+  .sp-pick > div { flex: 1 1 280px; min-width: 0; }
+  .sp-pick h2 { margin-block: 12px; }
+  .sp-pick p + p { margin-top: 8px; }
+  @media (max-width: 749px) { .sp-pick img { flex-basis: 100%; width: 100%; } }
+  @media (min-width: 750px) { .sp-pick.is-reversed img { order: 1; } }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name":"Spectre product pick",
-  "settings":[
-    {"type":"product","id":"product","label":"Product"},
-    {"type":"text","id":"heading","label":"Intro","default":"Our pick"},
-    {"type":"text","id":"from_label","label":"Starting price label","default":"From"},
-    {"type":"text","id":"sold_out","label":"Sold out label","default":"Sold out"}
+  "name": "Spectre product pick",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Intro",
+      "default": "Our pick"
+    },
+    {
+      "type": "text",
+      "id": "from_label",
+      "label": "Starting price label",
+      "default": "From"
+    },
+    {
+      "type": "text",
+      "id": "sold_out",
+      "label": "Sold out label",
+      "default": "Sold out"
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock",
+      "label": "Show sold out label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Image on right",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#172f29"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Links and accents",
+      "default": "#075c46"
+    },
+    {
+      "type": "color",
+      "id": "surface",
+      "label": "Panel background",
+      "default": "#edf2eb"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "select",
+      "id": "fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Crop"
+        },
+        {
+          "value": "contain",
+          "label": "Fit"
+        }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait"
+        },
+        {
+          "value": "3 / 2",
+          "label": "Landscape"
+        },
+        {
+          "value": "auto",
+          "label": "Original"
+        }
+      ],
+      "default": "3 / 2"
+    }
   ],
-  "presets":[{"name":"Spectre product pick"}]
+  "presets": [
+    {
+      "name": "Spectre product pick"
+    }
+  ]
 }
 {% endschema %}

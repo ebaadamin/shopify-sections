@@ -1,9 +1,28 @@
-<div class="sp-faq" style="--accent:{{ section.settings.accent }}">
+<div class="sp-faq{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --row: {{ section.settings.row_pad }}px;
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --line: color-mix(in srgb, var(--ink) 22%, transparent);
+    ">
   <h2>{{ section.settings.title | escape }}</h2>
   <div>
+    {% assign first_question = true %}
     {% for block in section.blocks %}
       {% if block.settings.question != blank and block.settings.answer != blank %}
-        <details {{ block.shopify_attributes }}>
+        <details {{ block.shopify_attributes }}{% if section.settings.single %} name="faq-{{ section.id }}"{% endif %}{% if first_question and section.settings.first_open %} open{% endif %}>
+          {% assign first_question = false %}
           <summary>{{ block.settings.question | escape }}</summary>
           <div>{{ block.settings.answer }}</div>
         </details>
@@ -13,32 +32,289 @@
 </div>
 
 {% stylesheet %}
-  .sp-faq { display:grid; gap:2rem; margin:auto; max-width:1120px; padding:clamp(24px,5vw,72px); overflow-wrap:anywhere; }
-  .sp-faq h2 { margin:0; font-size:clamp(28px,4vw,52px); line-height:1.1; }
-  .sp-faq details { border-bottom:1px solid currentColor; }
-  .sp-faq summary { cursor:pointer; padding:18px 0; font-weight:600; line-height:1.5; }
-  .sp-faq summary::marker { color:var(--accent); }
-  .sp-faq summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
-  .sp-faq details > div { border-inline-start:3px solid var(--accent); padding-inline-start:18px; margin-bottom:22px; line-height:1.6; }
-  @media (min-width:800px) {
-    .sp-faq { grid-template-columns:minmax(0,1fr) minmax(0,2fr); }
+  .sp-faq {
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
+  .sp-faq.is-full { max-width: none; }
+  .sp-faq *, .sp-faq *::before, .sp-faq *::after { box-sizing: border-box; }
+  .sp-faq p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-faq { padding: var(--pad) var(--gutter); }
+  }
+  .sp-faq h2 {
+    margin: 0 0 12px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-faq a { color: var(--accent); text-underline-offset: 4px; }
+  .sp-faq :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .sp-faq details { border-block-end: 1px solid var(--line); }
+  .sp-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding-block: var(--row); text-align: var(--align);
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+  }
+  .sp-faq summary::-webkit-details-marker { display: none; }
+  .sp-faq summary::after { content: "+"; color: var(--accent); font-size: 1.4em; }
+  .sp-faq details[open] summary::after { content: "−"; }
+  .sp-faq details > div { padding-block-end: var(--row); }
+  .sp-faq details p { margin-block: 0 12px; }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name":"Spectre FAQ",
-  "settings":[
-    {"type":"text","id":"title","label":"Heading","default":"Common questions"},
-    {"type":"color","id":"accent","label":"Marker and answer border","default":"#167464"}
+  "name": "Spectre FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Common questions"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Marker and answer border",
+      "default": "#167464"
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Open first question",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "single",
+      "label": "One answer at a time",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "row_pad",
+      "label": "Question spacing",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#172f29"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 880,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    }
   ],
-  "blocks":[{
-    "type":"item","name":"Question",
-    "settings":[
-      {"type":"text","id":"question","label":"Question","default":"How do I choose a size?"},
-      {"type":"richtext","id":"answer","label":"Answer","default":"<p>Compare your measurements with the size guide for each item.</p>"}
-    ]
-  }],
-  "presets":[{"name":"Spectre FAQ","blocks":[{"type":"item"}]}]
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I choose a size?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Compare your measurements with the size guide for each item.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spectre FAQ",
+      "blocks": [
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

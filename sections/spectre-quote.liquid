@@ -1,6 +1,22 @@
 {% assign review = section.settings %}
 {% if review.quote != blank %}
-  <figure class="sp-quote" style="background:{{ review.paper }};color:{{ review.ink }}">
+  <figure class="sp-quote{% if section.settings.italic %} is-italic{% endif %}{% if section.settings.rule %} is-ruled{% endif %}{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --body: {{ section.settings.body_size }}px;
+      --quote: {{ section.settings.quote_size }}px;
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --start: {% if section.settings.alignment == 'start' %}0{% else %}auto{% endif %};
+      --end: {% if section.settings.alignment == 'end' %}0{% else %}auto{% endif %};
+    ">
     <blockquote>{{ review.quote | escape | newline_to_br }}</blockquote>
     {% if review.source != blank %}
       <figcaption>{{ review.source | escape }}</figcaption>
@@ -11,21 +27,238 @@
 {% endif %}
 
 {% stylesheet %}
-  .sp-quote { margin:0; padding:clamp(28px,7vw,96px); text-align:center; overflow-wrap:anywhere; }
-  .sp-quote blockquote { max-width:36ch; margin:auto; padding:0; border:0; color:inherit; font:italic clamp(24px,3.4vw,50px)/1.25 Georgia,serif; text-wrap:balance; }
-  .sp-quote figcaption { margin-top:24px; font:600 15px/1.5 system-ui; }
-  .sp-quote figcaption::before { content:""; display:block; width:40px; margin:0 auto 16px; border-top:2px solid; }
+  .sp-quote {
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .sp-quote.is-full { max-width: none; }
+  .sp-quote *, .sp-quote *::before, .sp-quote *::after { box-sizing: border-box; }
+  .sp-quote p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-quote { padding: var(--pad) var(--gutter); }
+  }
+  .sp-quote { margin-block: 0; }
+  .sp-quote blockquote {
+    max-width: 36ch;
+    margin-inline: var(--start) var(--end);
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--quote));
+    line-height: 1.26;
+    text-wrap: balance;
+  }
+  .sp-quote.is-italic blockquote { font-style: italic; }
+  .sp-quote figcaption { margin-top: 24px; color: var(--ink); font-weight: 650; }
+  .sp-quote.is-ruled figcaption::before { content: ""; display: block; width: 40px; margin: 0 var(--end) 16px var(--start); border-top: 2px solid; }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name":"Spectre customer quote",
-  "settings":[
-    {"type":"textarea","id":"quote","label":"Customer quote"},
-    {"type":"text","id":"source","label":"Attribution"},
-    {"type":"color","id":"paper","label":"Background","default":"#fff1e5"},
-    {"type":"color","id":"ink","label":"Text","default":"#662817"}
+  "name": "Spectre customer quote",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Customer quote"
+    },
+    {
+      "type": "text",
+      "id": "source",
+      "label": "Attribution"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#fff1e5"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#662817"
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "range",
+      "id": "quote_size",
+      "label": "Quote size",
+      "min": 22,
+      "max": 64,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "italic",
+      "label": "Italic text",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "rule",
+      "label": "Show attribution line",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    }
   ],
-  "presets":[{"name":"Spectre customer quote"}]
+  "presets": [
+    {
+      "name": "Spectre customer quote"
+    }
+  ]
 }
 {% endschema %}

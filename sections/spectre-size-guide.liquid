@@ -1,4 +1,23 @@
-<div class="sp-size">
+<div class="sp-size{% if section.settings.stripe %} is-striped{% endif %}{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --on-accent: {{ section.settings.on_accent }};
+      --surface: {{ section.settings.surface }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --row: {{ section.settings.row_pad }}px;
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --line: color-mix(in srgb, var(--ink) 22%, transparent);
+    ">
   <table>
     <caption>{{ section.settings.heading | escape }}</caption>
     <thead>
@@ -13,8 +32,8 @@
         {% if block.settings.size != blank %}
           <tr {{ block.shopify_attributes }}>
             <th scope="row">{{ block.settings.size | escape }}</th>
-            <td>{{ block.settings.a | default: '—' | escape }}</td>
-            <td>{{ block.settings.b | default: '—' | escape }}</td>
+            <td>{{ block.settings.a | default: section.settings.missing | escape }}</td>
+            <td>{{ block.settings.b | default: section.settings.missing | escape }}</td>
           </tr>
         {% endif %}
       {% endfor %}
@@ -26,38 +45,336 @@
 </div>
 
 {% stylesheet %}
-  .sp-size { max-width:840px; margin:auto; padding:clamp(16px,4vw,48px); overflow-wrap:anywhere; }
-  .sp-size table { width:100%; table-layout:fixed; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:clamp(14px,2vw,17px); }
-  .sp-size caption { text-align:start; font-size:clamp(26px,4vw,40px); line-height:1.2; padding-bottom:20px; }
-  .sp-size :is(th,td) { padding:14px clamp(4px,2vw,20px); text-align:center; }
-  .sp-size th:first-child { text-align:start; }
-  .sp-size thead th { background:#153d38; color:white; }
-  .sp-size tbody tr:nth-child(even) > * { background:#eaf3ee; color:#153d38; }
-  .sp-size p { font-size:15px; line-height:1.5; margin:16px 0 0; }
+  .sp-size {
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .sp-size.is-full { max-width: none; }
+  .sp-size *, .sp-size *::before, .sp-size *::after { box-sizing: border-box; }
+  .sp-size p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-size { padding: var(--pad) var(--gutter); }
+  }
+  .sp-size caption {
+    margin: 0 0 24px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-size table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .sp-size caption { text-align: var(--align); margin-bottom: 24px; }
+  .sp-size :is(th,td) { padding: var(--row) min(var(--row), 3vw); border-bottom: 1px solid var(--line); text-align: var(--align); }
+  .sp-size thead th { background: var(--accent); color: var(--on-accent); }
+  .sp-size.is-striped tbody tr:nth-child(even) { background: var(--surface); }
+  .sp-size p { margin-top: 18px; }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name":"Spectre size guide",
-  "settings":[
-    {"type":"text","id":"heading","label":"Caption","default":"Find your fit"},
-    {"type":"text","id":"label","label":"Row heading","default":"Size"},
-    {"type":"text","id":"first","label":"First measurement","default":"Chest (cm)"},
-    {"type":"text","id":"second","label":"Second measurement","default":"Waist (cm)"},
-    {"type":"textarea","id":"note","label":"Measuring instructions","default":"Keep the tape level and measure without pulling it tight."}
+  "name": "Spectre size guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Caption",
+      "default": "Find your fit"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Row heading",
+      "default": "Size"
+    },
+    {
+      "type": "text",
+      "id": "first",
+      "label": "First measurement",
+      "default": "Chest (cm)"
+    },
+    {
+      "type": "text",
+      "id": "second",
+      "label": "Second measurement",
+      "default": "Waist (cm)"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Measuring instructions",
+      "default": "Keep the tape level and measure without pulling it tight."
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "checkbox",
+      "id": "stripe",
+      "label": "Alternate row colors",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "missing",
+      "label": "Missing measurement",
+      "default": "—"
+    },
+    {
+      "type": "range",
+      "id": "row_pad",
+      "label": "Cell padding",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#172f29"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Links and accents",
+      "default": "#075c46"
+    },
+    {
+      "type": "color",
+      "id": "on_accent",
+      "label": "Text on accent",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "surface",
+      "label": "Panel background",
+      "default": "#edf2eb"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 880,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    }
   ],
-  "blocks":[{
-    "type":"row","name":"Size",
-    "settings":[
-      {"type":"text","id":"size","label":"Size"},
-      {"type":"text","id":"a","label":"First value"},
-      {"type":"text","id":"b","label":"Second value"}
-    ]
-  }],
-  "presets":[{"name":"Spectre size guide","blocks":[
-    {"type":"row","settings":{"size":"S","a":"86–91","b":"71–76"}},
-    {"type":"row","settings":{"size":"M","a":"92–97","b":"77–82"}},
-    {"type":"row","settings":{"size":"L","a":"98–103","b":"83–88"}}
-  ]}]
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Size",
+      "settings": [
+        {
+          "type": "text",
+          "id": "size",
+          "label": "Size"
+        },
+        {
+          "type": "text",
+          "id": "a",
+          "label": "First value"
+        },
+        {
+          "type": "text",
+          "id": "b",
+          "label": "Second value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spectre size guide",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "size": "S",
+            "a": "86–91",
+            "b": "71–76"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "M",
+            "a": "92–97",
+            "b": "77–82"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "L",
+            "a": "98–103",
+            "b": "83–88"
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

@@ -1,6 +1,22 @@
 {% assign content = section.settings %}
 {% if content.url != blank and content.label != blank %}
-  <div class="sp-action">
+  <div class="sp-action{% if section.settings.stack %} is-stacked{% endif %} style-{{ section.settings.button_style }}{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --on-accent: {{ section.settings.on_accent }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+    ">
     <div>
       {% if content.heading != blank %}
         <h2>{{ content.heading | escape }}</h2>
@@ -17,40 +33,307 @@
 
 {% stylesheet %}
   .sp-action {
-    display:grid;
-    gap:20px;
-    align-items:center;
-    padding:clamp(24px,6vw,64px);
-    background:#202e24;
-    color:#faf7ed;
-    overflow-wrap:anywhere;
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
   }
-  .sp-action h2 { margin:0; color:inherit; font-size:clamp(24px,4vw,46px); }
-  .sp-action p { margin:8px 0 0; color:inherit; line-height:1.5; }
-  .sp-action a {
-    justify-self:start;
-    padding:12px 22px;
-    border-radius:5px;
-    background:#f4d992;
-    color:#202e24;
-    font-weight:700;
+  .sp-action.is-full { max-width: none; }
+  .sp-action *, .sp-action *::before, .sp-action *::after { box-sizing: border-box; }
+  .sp-action p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-action { padding: var(--pad) var(--gutter); }
   }
-  .sp-action a:focus-visible { outline:3px solid #faf7ed; outline-offset:4px; }
-  @media (min-width:720px) {
-    .sp-action { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
-    .sp-action a { justify-self:end; }
+  .sp-action h2 {
+    margin: 0 0 24px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-action a { color: var(--accent); text-underline-offset: 4px; }
+  .sp-action :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .sp-action > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .sp-action.style-outline > a, .sp-action.style-link > a {
+    color: var(--accent);
+    background: transparent;
+  }
+  .sp-action.style-link > a { padding-inline: 0; border-color: transparent; text-decoration: underline; }
+  .sp-action > a:hover { text-decoration: underline; }
+  .sp-action { display: grid; align-items: center; gap: 20px; }
+  .sp-action h2 { margin: 0; }
+  .sp-action h2 + p { margin-top: 12px; }
+  .sp-action > a { justify-self: var(--align); }
+  @media (min-width: 750px) {
+    .sp-action:not(.is-stacked) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .sp-action:not(.is-stacked) > a { justify-self: end; }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name":"Spectre promotion strip",
-  "settings":[
-    {"type":"text","id":"heading","label":"Heading","default":"Explore the latest collection"},
-    {"type":"textarea","id":"copy","label":"Supporting text"},
-    {"type":"text","id":"label","label":"Link label","default":"Shop the collection"},
-    {"type":"url","id":"url","label":"Link destination"}
+  "name": "Spectre promotion strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore the latest collection"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Supporting text"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Link label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link destination"
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "checkbox",
+      "id": "stack",
+      "label": "Stack on desktop",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#172f29"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Links and accents",
+      "default": "#075c46"
+    },
+    {
+      "type": "color",
+      "id": "on_accent",
+      "label": "Text on accent",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Action"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "link",
+          "label": "Text link"
+        }
+      ],
+      "default": "solid"
+    }
   ],
-  "presets":[{"name":"Spectre promotion strip"}]
+  "presets": [
+    {
+      "name": "Spectre promotion strip"
+    }
+  ]
 }
 {% endschema %}
