@@ -32,6 +32,7 @@ Select a preview to see it full size, or select the section name to open the Liq
 | [<img src="previews/spectre-journal.jpg" alt="Spectre journal feature desktop preview" width="240">](previews/spectre-journal.jpg) | [Spectre journal feature](sections/spectre-journal.liquid) | Highlights a blog post with its publication date and linked title. | Post, image, date, excerpt and word limit |
 | [<img src="previews/spectre-product-pick.jpg" alt="Spectre product pick desktop preview" width="240">](previews/spectre-product-pick.jpg) | [Spectre product pick](sections/spectre-product-pick.liquid) | Features a product with its image, linked title, starting price and availability. | Product, intro, image position, price and availability controls |
 | [<img src="previews/spectre-pairings.jpg" alt="Spectre product pairings desktop preview" width="240">](previews/spectre-pairings.jpg) | [Spectre product pairings](sections/spectre-pairings.liquid) | Shows up to four complementary products with linked titles, prices and availability. | Heading, products, mobile and desktop columns, spacing, price and stock controls |
+| [<img src="previews/spectre-delivery.jpg" alt="Spectre delivery steps desktop preview" width="240">](previews/spectre-delivery.jpg) | [Spectre delivery steps](sections/spectre-delivery.liquid) | Explains the stages from checkout to delivery with an optional shipping policy link. | Reorderable steps, numbering, policy link, columns, spacing, colors and typography |
 
 ## Install one section
 
@@ -60,9 +61,10 @@ For an existing installation, replace the contents of the matching file in your 
 - **Journal feature** — Select a published blog post. Enable the excerpt to show up to the selected word limit from its summary or opening text. The section stays hidden until a post is selected.
 - **Product pick** — Choose a product and adjust the labels for your storefront language. The section uses the lowest variant price and shows the starting price label when prices vary. A product without an image displays text alone.
 - **Product pairings** — Choose up to four products that go together. Place the section below Product Pick or on a product template. The selection is manual and applies to every page using that template.
+- **Delivery steps** — Replace the sample estimates with your actual processing and transit times. Reorder up to six steps and link to your shipping policy. The steps stack on mobile.
 
 ## Testing
 
-All 16 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Preview real images, prices and theme styles in Shopify before publishing.
+All 17 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps also passed keyboard focus and two-instance layout checks. Preview real images, prices and theme styles in Shopify before publishing.
 
 [MIT license](LICENSE)
