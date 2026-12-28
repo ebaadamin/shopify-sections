@@ -1,0 +1,450 @@
+<div class="sp-delivery align-{{ section.settings.alignment }}{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --panel: {{ section.settings.panel }};
+      --columns: {{ section.settings.columns }};
+      --gap: {{ section.settings.gap }}px;
+      --card-pad: {{ section.settings.card_pad }}px;
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+    ">
+  {% if section.settings.eyebrow != blank %}
+    <p class="sp-delivery__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+  {% endif %}
+  {% if section.settings.title != blank %}
+    <h2>{{ section.settings.title | escape }}</h2>
+  {% endif %}
+  {% if section.settings.intro != blank %}
+    <p>{{ section.settings.intro | escape }}</p>
+  {% endif %}
+  {% assign step_number = 0 %}
+  {% capture steps %}
+    {% for block in section.blocks %}
+      {% if block.settings.title != blank or block.settings.description != blank %}
+        {% assign step_number = step_number | plus: 1 %}
+        <li {{ block.shopify_attributes }}>
+          {% if section.settings.numbers %}
+            <span aria-hidden="true">{{ step_number }}</span>
+          {% endif %}
+          <div>
+            {% if block.settings.title != blank %}
+              <h3>{{ block.settings.title | escape }}</h3>
+            {% endif %}
+            {% if block.settings.description != blank %}
+              <p>{{ block.settings.description | escape | newline_to_br }}</p>
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% if step_number > 0 %}
+    <ol role="list">{{ steps }}</ol>
+  {% endif %}
+  {% if section.settings.show_link and section.settings.link_label != blank and section.settings.link != blank %}
+    <a href="{{ section.settings.link | escape }}">{{ section.settings.link_label | escape }}</a>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .sp-delivery {
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .sp-delivery.is-full { max-width: none; }
+  .sp-delivery *, .sp-delivery *::before, .sp-delivery *::after { box-sizing: border-box; }
+  .sp-delivery p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-delivery { padding: var(--pad) var(--gutter); }
+  }
+  .sp-delivery h2 {
+    margin: 0 0 12px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-delivery a { color: var(--accent); text-underline-offset: 4px; }
+  .sp-delivery :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .sp-delivery .sp-delivery__eyebrow {
+    margin-block-end: 12px;
+    color: var(--accent);
+    font-size: .85em;
+    font-weight: 650;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .sp-delivery ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+  }
+  .sp-delivery li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--panel);
+    padding: min(var(--card-pad), 6vw);
+    border-radius: var(--radius);
+  }
+  .sp-delivery li div { min-width: 0; flex: 1; }
+  .sp-delivery li span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.25em;
+    height: 2.25em;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+  .sp-delivery h3 {
+    margin: 0;
+    color: inherit;
+    font: 600 1.22em/1.25 var(--body-font);
+  }
+  .sp-delivery h3 + p { margin-top: 8px; }
+  .sp-delivery a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    margin-top: 16px;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  @media (min-width: 750px) {
+    .sp-delivery ol { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+    .sp-delivery li { display: block; padding: var(--card-pad); }
+    .sp-delivery li span { width: 2.25em; margin-bottom: 20px; }
+    .sp-delivery.align-center li span { margin-inline: auto; }
+    .sp-delivery.align-end li span { margin-inline-start: auto; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Spectre delivery steps",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shipping & delivery"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "From checkout to your door"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Here’s what to expect when you choose standard delivery."
+    },
+    {
+      "type": "checkbox",
+      "id": "numbers",
+      "label": "Show step numbers",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Action"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Read our shipping policy"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link destination"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_link",
+      "label": "Show link",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Numbers and link",
+      "default": "#075c46"
+    },
+    {
+      "type": "color",
+      "id": "panel",
+      "label": "Step background",
+      "default": "#edf2eb"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#172f29"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between steps",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_pad",
+      "label": "Step padding",
+      "min": 12,
+      "max": 40,
+      "step": 4,
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Delivery step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step heading",
+          "default": "Order received"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Details",
+          "default": "We confirm your order by email as soon as checkout is complete."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spectre delivery steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Order received",
+            "description": "We confirm your order by email as soon as checkout is complete."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Packed and dispatched",
+            "description": "Allow 1–2 business days for packing. We’ll email your tracking link when your parcel leaves."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "At your door",
+            "description": "Standard delivery usually takes 3–5 business days after dispatch."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
