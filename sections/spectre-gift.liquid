@@ -1,0 +1,523 @@
+{% assign cfg = section.settings %}
+<div class="sp-gift{% if section.settings.zoom %} is-zoom{% endif %} style-{{ section.settings.button_style }}{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --on-accent: {{ section.settings.on_accent }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --height: {{ section.settings.height }}px;
+      --mobile-height: {{ section.settings.mobile_height }}px;
+      --fit: {{ section.settings.fit }};
+      --position: {{ section.settings.position }};
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --panel: {{ cfg.panel }};
+      --card: {{ cfg.card_color }};
+      --card-ink: {{ cfg.card_ink }};
+    ">
+  <div class="sp-gift__art{% if cfg.reverse %} sp-gift__right{% endif %}">
+    {% if cfg.image != blank %}
+      {{ cfg.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '400, 640, 900, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw' }}
+    {% else %}
+      <div class="sp-gift__card">
+        <span>{{ shop.name | escape }}</span>
+        {% if cfg.card_text != blank %}<strong>{{ cfg.card_text | escape }}</strong>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="sp-gift__copy">
+    {% if cfg.label != blank %}<span>{{ cfg.label | escape }}</span>{% endif %}
+    {% if cfg.heading != blank %}<h2>{{ cfg.heading | escape }}</h2>{% endif %}
+    {% if cfg.body != blank %}<p>{{ cfg.body | escape | newline_to_br }}</p>{% endif %}
+    {% if cfg.product.url != blank %}
+      {% if cfg.show_price %}
+        <p class="sp-gift__price">
+          {% if cfg.product.price_varies %}{{ cfg.from_label | escape }}{% endif %}
+          {{ cfg.product.price_min | money_with_currency }}
+        </p>
+      {% endif %}
+      {% if cfg.cta != blank %}
+        <a href="{{ cfg.product.url | escape }}">{{ cfg.cta | escape }}{% if cfg.arrow %}<span aria-hidden="true">↗</span>{% endif %}</a>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .sp-gift {
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .sp-gift.is-full { max-width: none; }
+  .sp-gift *, .sp-gift *::before, .sp-gift *::after { box-sizing: border-box; }
+  .sp-gift p { margin: 0; color: inherit; }
+
+  .sp-gift h2 {
+    margin: 0 0 24px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(28px, 7vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-gift a { color: var(--accent); text-underline-offset: 4px; }
+  .sp-gift :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .sp-gift a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .sp-gift.style-outline a, .sp-gift.style-link a {
+    color: var(--accent);
+    background: transparent;
+  }
+  .sp-gift.style-link a { padding-inline: 0; border-color: transparent; text-decoration: underline; }
+  .sp-gift a:hover { text-decoration: underline; }
+  .sp-gift {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    overflow: hidden;
+  }
+  .sp-gift__art { position: relative; min-height: var(--mobile-height); overflow: hidden; display: grid; place-items: center; background: var(--panel); }
+  .sp-gift__card {
+    width: min(78%, 420px);
+    margin-block: 32px;
+    padding: 7%;
+    aspect-ratio: 1.65;
+    background: var(--card);
+    color: var(--card-ink);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: start;
+    box-shadow: 0 14px 32px #172f2926;
+  }
+  .sp-gift__card span { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .sp-gift__card strong { font: 500 clamp(24px, 3.6vw, 42px)/1.1 var(--display); }
+  .sp-gift .sp-gift__price { margin-top: 16px; font-weight: 600; }
+  .sp-gift__art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--fit);
+    object-position: var(--position);
+  }
+  .sp-gift__copy { padding: var(--mobile-pad) min(var(--gutter), 6vw); align-self: center; }
+  .sp-gift__copy > span { color: var(--accent); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .sp-gift__copy h2 { margin-block: 14px; }
+  .sp-gift__copy a { margin-top: 24px; }
+  @media (min-width: 750px) {
+    .sp-gift { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-gift__art { min-height: var(--height); }
+    .sp-gift__copy { padding: var(--pad) min(var(--gutter), 8vw); }
+    .sp-gift__right { order: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-gift__art img { transition: transform .45s ease; }
+    .sp-gift.is-zoom:hover img { transform: scale(1.04); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Spectre gift card",
+  "settings": [
+    {
+      "type": "text",
+      "id": "card_text",
+      "label": "Card inscription",
+      "default": "A gift for you"
+    },
+    {
+      "type": "color",
+      "id": "panel",
+      "label": "Card surround",
+      "default": "#edf2eb"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Card background",
+      "default": "#075c46"
+    },
+    {
+      "type": "color",
+      "id": "card_ink",
+      "label": "Card lettering",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Optional artwork replacing the card"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Image on right on desktop",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow",
+      "default": "Digital gift card"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Give them the choice"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "Let them pick the pieces they love. Choose an amount and send a gift card by email."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Gift card product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show price",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "from_label",
+      "label": "Starting price label",
+      "default": "From"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button label",
+      "default": "Choose an amount"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text and button",
+      "default": "#172f29"
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Desktop height",
+      "min": 320,
+      "max": 800,
+      "step": 20,
+      "default": 440,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile artwork height",
+      "min": 180,
+      "max": 540,
+      "step": 20,
+      "default": 260,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "zoom",
+      "label": "Zoom on hover",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "arrow",
+      "label": "Show link arrow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Links and accents",
+      "default": "#075c46"
+    },
+    {
+      "type": "color",
+      "id": "on_accent",
+      "label": "Text on accent",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "select",
+      "id": "fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Crop"
+        },
+        {
+          "value": "contain",
+          "label": "Fit"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Action"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "link",
+          "label": "Text link"
+        }
+      ],
+      "default": "solid"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spectre gift card"
+    }
+  ]
+}
+{% endschema %}
