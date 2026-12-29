@@ -33,6 +33,7 @@ Select a preview to see it full size, or select the section name to open the Liq
 | [<img src="previews/spectre-product-pick.jpg" alt="Spectre product pick desktop preview" width="240">](previews/spectre-product-pick.jpg) | [Spectre product pick](sections/spectre-product-pick.liquid) | Features a product with its image, linked title, starting price and availability. | Product, intro, image position, price and availability controls |
 | [<img src="previews/spectre-pairings.jpg" alt="Spectre product pairings desktop preview" width="240">](previews/spectre-pairings.jpg) | [Spectre product pairings](sections/spectre-pairings.liquid) | Shows up to four complementary products with linked titles, prices and availability. | Heading, products, mobile and desktop columns, spacing, price and stock controls |
 | [<img src="previews/spectre-delivery.jpg" alt="Spectre delivery steps desktop preview" width="240">](previews/spectre-delivery.jpg) | [Spectre delivery steps](sections/spectre-delivery.liquid) | Explains the stages from checkout to delivery with an optional shipping policy link. | Reorderable steps, numbering, policy link, columns, spacing, colors and typography |
+| [<img src="previews/spectre-gift.jpg" alt="Spectre gift card desktop preview" width="240">](previews/spectre-gift.jpg) | [Spectre gift card](sections/spectre-gift.liquid) | Features a gift card with an optional starting price and a link to choose an amount. | Product, inscription, artwork, price, button style and layout |
 
 ## Install one section
 
@@ -62,9 +63,10 @@ For an existing installation, replace the contents of the matching file in your 
 - **Product pick** — Choose a product and adjust the labels for your storefront language. The section uses the lowest variant price and shows the starting price label when prices vary. A product without an image displays text alone.
 - **Product pairings** — Choose up to four products that go together. Place the section below Product Pick or on a product template. The selection is manual and applies to every page using that template.
 - **Delivery steps** — Replace the sample estimates with your actual processing and transit times. Reorder up to six steps and link to your shipping policy. The steps stack on mobile.
+- **Gift card** — Select a published gift card product. The price and button appear once you choose a product. Upload artwork to replace the illustrated card or customize its inscription and colors.
 
 ## Testing
 
-All 17 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps also passed keyboard focus and two-instance layout checks. Preview real images, prices and theme styles in Shopify before publishing.
+All 18 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps and Gift card also passed keyboard focus and two-instance layout checks. Preview real images, prices and theme styles in Shopify before publishing.
 
 [MIT license](LICENSE)
