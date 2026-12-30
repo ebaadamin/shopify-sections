@@ -1,0 +1,417 @@
+<div class="sp-returns{% if section.settings.full_bleed %} is-full{% endif %}"
+    style="
+      --paper: {{ section.settings.paper }};
+      --ink: {{ section.settings.ink }};
+      --accent: {{ section.settings.accent }};
+      --width: {{ section.settings.width_limit }}px;
+      --pad: {{ section.settings.spacing }}px;
+      --mobile-pad: {{ section.settings.mobile_spacing }}px;
+      --gutter: {{ section.settings.gutter }}px;
+      --radius: {{ section.settings.radius }}px;
+      --align: {{ section.settings.alignment }};
+      --heading: {{ section.settings.heading_size }}px;
+      --body: {{ section.settings.body_size }}px;
+      --row: {{ section.settings.row_pad }}px;
+      --display: {% case section.settings.display_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --body-font: {% case section.settings.body_font %}{% when 'serif' %}Georgia, serif{% when 'sans' %}system-ui, sans-serif{% else %}inherit{% endcase %};
+      --line: color-mix(in srgb, var(--ink) 22%, transparent);
+      --panel: {{ section.settings.panel }};
+    ">
+  <div class="sp-returns__summary{% if section.settings.reverse %} is-right{% endif %}">
+    {% if section.settings.label != blank %}<p class="sp-returns__label">{{ section.settings.label | escape }}</p>{% endif %}
+    {% if section.settings.title != blank %}<h2>{{ section.settings.title | escape }}</h2>{% endif %}
+    {% if section.settings.intro != blank %}<p>{{ section.settings.intro | escape | newline_to_br }}</p>{% endif %}
+    {% if section.settings.cta != blank and section.settings.url != blank %}
+      <a href="{{ section.settings.url | escape }}">{{ section.settings.cta | escape }}</a>
+    {% endif %}
+  </div>
+  <div class="sp-returns__answers">
+    {% assign first_question = true %}
+    {% for block in section.blocks %}
+      {% if block.settings.question != blank and block.settings.answer != blank %}
+        <details {{ block.shopify_attributes }}{% if section.settings.single %} name="returns-{{ section.id }}"{% endif %}{% if first_question and section.settings.first_open %} open{% endif %}>
+          {% assign first_question = false %}
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div>{{ block.settings.answer }}</div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .sp-returns {
+    box-sizing: border-box;
+    max-width: var(--width);
+    margin-inline: auto;
+    padding: var(--mobile-pad) min(var(--gutter), 6vw);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    text-align: var(--align);
+    font-family: var(--body-font);
+    font-size: var(--body);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .sp-returns.is-full { max-width: none; }
+  .sp-returns *, .sp-returns *::before, .sp-returns *::after { box-sizing: border-box; }
+  .sp-returns p { margin: 0; color: inherit; }
+  @media (min-width: 750px) {
+    .sp-returns { padding: var(--pad) var(--gutter); }
+  }
+  .sp-returns h2 {
+    margin: 0 0 12px;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(22px, 5vw, var(--heading));
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .sp-returns a { color: var(--accent); text-underline-offset: 4px; }
+  .sp-returns :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .sp-returns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .sp-returns__summary {
+    padding: min(7vw, 36px);
+    background: var(--panel);
+    border-radius: var(--radius);
+  }
+  .sp-returns .sp-returns__label {
+    margin-bottom: 12px;
+    color: var(--accent);
+    font-size: .85em;
+    font-weight: 650;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .sp-returns__summary a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    margin-top: 16px;
+    font-weight: 650;
+    text-decoration: underline;
+  }
+  .sp-returns__answers:empty, .sp-returns__answers:not(:has(details)) { display: none; }
+  .sp-returns__answers div a { display: inline-block; min-height: 44px; }
+  @media (min-width: 750px) {
+    .sp-returns { padding-inline: min(var(--gutter), 8vw); gap: 40px; }
+    .sp-returns:has(details) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .sp-returns:has(.is-right):has(details) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .sp-returns .is-right { order: 1; }
+  }
+  .sp-returns details { border-block-end: 1px solid var(--line); }
+  .sp-returns summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding-block: var(--row); text-align: var(--align);
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+  }
+  .sp-returns summary::-webkit-details-marker { display: none; }
+  .sp-returns summary::after { content: "+"; color: var(--accent); font-size: 1.4em; }
+  .sp-returns details[open] summary::after { content: "−"; }
+  .sp-returns details > div { padding-block-end: var(--row); }
+  .sp-returns details p { margin-block: 0 12px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Spectre returns guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Returns & exchanges"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow",
+      "default": "Order help"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Summary",
+      "default": "You can return unworn items within 30 days of delivery. Keep the tags attached and have your order number handy."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Link label",
+      "default": "Read the return policy"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Link destination"
+    },
+    {
+      "type": "color",
+      "id": "panel",
+      "label": "Summary background",
+      "default": "#edf2eb"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Summary on right on desktop",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Links and markers",
+      "default": "#075c46"
+    },
+    {
+      "type": "header",
+      "content": "Section options"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Open first question",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "single",
+      "label": "One answer at a time",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "row_pad",
+      "label": "Question spacing",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "paper",
+      "label": "Background",
+      "default": "#faf8f2"
+    },
+    {
+      "type": "color",
+      "id": "ink",
+      "label": "Text",
+      "default": "#172f29"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "display_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        },
+        {
+          "value": "sans",
+          "label": "Sans serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 76,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "End"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "width_limit",
+      "label": "Maximum width",
+      "min": 560,
+      "max": 1600,
+      "step": 40,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_spacing",
+      "label": "Mobile vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gutter",
+      "label": "Side padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Full width",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I start a return?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Contact us with your order number and the items you want to return. We’ll send you a shipping label and packing instructions.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spectre returns guide",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "question": "How do I start a return?",
+            "answer": "<p>Contact us with your order number and the items you want to return. We’ll send you a shipping label and packing instructions.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Can I exchange a size?",
+            "answer": "<p>Tell us which size you need. We’ll confirm availability before you send your item back.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>We issue refunds to your original payment method within five business days of receiving your parcel.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
