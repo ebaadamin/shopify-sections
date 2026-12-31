@@ -35,6 +35,7 @@ Select a preview to see it full size, or select the section name to open the Liq
 | [<img src="previews/spectre-delivery.jpg" alt="Spectre delivery steps desktop preview" width="240">](previews/spectre-delivery.jpg) | [Spectre delivery steps](sections/spectre-delivery.liquid) | Explains the stages from checkout to delivery with an optional shipping policy link. | Reorderable steps, numbering, policy link, columns, spacing, colors and typography |
 | [<img src="previews/spectre-gift.jpg" alt="Spectre gift card desktop preview" width="240">](previews/spectre-gift.jpg) | [Spectre gift card](sections/spectre-gift.liquid) | Features a gift card with an optional starting price and a link to choose an amount. | Product, inscription, artwork, price, button style and layout |
 | [<img src="previews/spectre-returns.jpg" alt="Spectre returns guide desktop preview" width="240">](previews/spectre-returns.jpg) | [Spectre returns guide](sections/spectre-returns.liquid) | Pairs a return policy summary with expandable answers about exchanges and refunds. | Summary, policy link, panel position, question order and open states |
+| [<img src="previews/spectre-palette.jpg" alt="Spectre color palette desktop preview" width="240">](previews/spectre-palette.jpg) | [Spectre color palette](sections/spectre-palette.liquid) | Displays named swatches with optional links to products or collections. | Shade names, colors, descriptions, links, color codes, swatch height and columns |
 
 ## Install one section
 
@@ -66,9 +67,10 @@ For an existing installation, replace the contents of the matching file in your 
 - **Delivery steps** — Replace the sample estimates with your actual processing and transit times. Reorder up to six steps and link to your shipping policy. The steps stack on mobile.
 - **Gift card** — Select a published gift card product. The price and button appear once you choose a product. Upload artwork to replace the illustrated card or customize its inscription and colors.
 - **Returns guide** — Replace the sample deadlines and instructions with your policy. Set the link destination and reorder the questions. Choose whether shoppers can expand several answers at once.
+- **Color palette** — Add up to 12 shades and reorder the blocks. Give each shade a name and color. Add a destination to make its card clickable. Enable color codes if shoppers need exact values.
 
 ## Testing
 
-All 19 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps, Gift card and Returns guide also passed keyboard focus and two-instance layout checks. Preview real images, prices and theme styles in Shopify before publishing.
+All 20 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps, Gift card, Returns guide and Color palette also passed keyboard focus and two-instance layout checks. Preview real images, prices and theme styles in Shopify before publishing.
 
 [MIT license](LICENSE)
