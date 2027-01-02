@@ -37,6 +37,7 @@ Select a preview to see it full size, or select the section name to open the Liq
 | [<img src="previews/spectre-returns.jpg" alt="Spectre returns guide desktop preview" width="240">](previews/spectre-returns.jpg) | [Spectre returns guide](sections/spectre-returns.liquid) | Pairs a return policy summary with expandable answers about exchanges and refunds. | Summary, policy link, panel position, question order and open states |
 | [<img src="previews/spectre-palette.jpg" alt="Spectre color palette desktop preview" width="240">](previews/spectre-palette.jpg) | [Spectre color palette](sections/spectre-palette.liquid) | Displays named swatches with optional links to products or collections. | Shade names, colors, descriptions, links, color codes, swatch height and columns |
 | [<img src="previews/spectre-collections.jpg" alt="Spectre collections desktop preview" width="240">](previews/spectre-collections.jpg) | [Spectre collections](sections/spectre-collections.liquid) | Links shoppers to selected collections in a responsive image grid. | Collection order, custom images and titles, captions, arrows, columns and cropping |
+| [<img src="previews/spectre-newsletter.jpg" alt="Spectre newsletter desktop preview" width="240">](previews/spectre-newsletter.jpg) | [Spectre newsletter](sections/spectre-newsletter.liquid) | Collects email signups with Shopify’s customer form. | Heading, email label, placeholder, button, success message, note and form position |
 
 ## Install one section
 
@@ -70,9 +71,10 @@ For an existing installation, replace the contents of the matching file in your 
 - **Returns guide** — Replace the sample deadlines and instructions with your policy. Set the link destination and reorder the questions. Choose whether shoppers can expand several answers at once.
 - **Color palette** — Add up to 12 shades and reorder the blocks. Give each shade a name and color. Add a destination to make its card clickable. Enable color codes if shoppers need exact values.
 - **Collections** — Choose up to eight collections and drag the blocks to reorder them. Leave the custom title and image blank to use the collection defaults. The grid stays hidden until you select a collection.
+- **Newsletter** — Customize the signup copy and confirmation message. The customer form uses the newsletter tag. Test a signup in your store and check the customer record before publishing.
 
 ## Testing
 
-All 21 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps, Gift card, Returns guide, Color palette and Collections also passed keyboard focus and two-instance layout checks. Preview real images, prices and theme styles in Shopify before publishing.
+All 22 sections passed Shopify Theme Check in a minimal theme. Local Chromium checks used sample data and mock image and money filters at eight widths from 320 to 1440px, with default, customized and long-text layouts. Delivery steps, Gift card, Returns guide, Color palette, Collections and Newsletter also passed keyboard focus and two-instance layout checks. Newsletter form responses were simulated locally. Preview real images, prices and theme styles in Shopify before publishing.
 
 [MIT license](LICENSE)
